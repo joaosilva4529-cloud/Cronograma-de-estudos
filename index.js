@@ -1,43 +1,102 @@
-//Informaçõees do cronograma
-const dia="Terça-feira"
+const prompt = require("prompt-sync")()
 
+console.log("================================") //menu enterativo que vai aparecer para o cliente
+console.log("       CRONOGRAMA DE ESTUDOS")
+console.log("================================")
 
-//Verificação de data + oque eu estudo hoje?//
-if (dia === "Segunda-feira") {
-    console.log("1°Estude Portugues e Redação. Reveja anotações sobre figuras de palavras com atenção aos tipos de substantivos. 2° Entenda a estrutura básica de uma texto argumentativo e funçoes de cada fase de um. ")
+console.log("Bem-vindo ao seu cronograma de estudos!")
+console.log("Aqui voce pode consultar suas materias e horarios") 
+//descrição rapida
+let continuar = prompt("Deseja conferir seus dias de estudo?")
+
+while (continuar !== "sim" && continuar !== "nao") { //o ! serve para
+    console.log("Resposta invalida! Digite")
+    continuar = prompt("Deseja continuar? (sim/nao)")
 }
 
-else if (dia === "Terça-feira") {
-    console.log("Conteúdo de hoje -> Html/css e Logica de progamação. Revise estrutura básica de um site funções de cada tag e como encaixar cada componente. 2° Estude a estrutura básica de um código js e pratique com resolução de problemas")
-}
+if (continuar === "nao") {
+    console.log("Programa encerrado. Bons estudos!")
+} else { //Se eu digitar não o progama ensserra caso alcontrário eu avanço
 
-else if (dia === "Quarta-feira") {
-    console.log("Conteúdo de hoje -> Química e Biologia.  1° Revise sobre distribuição eletrónica,tabela periódica,propiedades de um átomo e ligações químicas. 2° Dé uma olhada em tipos de reprodução (sexuada e asexuada) e suas diferenças")
-}
+let opcao
+//opçoes com numeros em vez de sim ou não
+do {
+    console.log("========== MENU ==========") //2º menu enterativo
+    console.log("1 - Ver dias de estudo")
+    console.log("2 - Ver horarios de estudo")
+    console.log("3 - Sair do programa")
 
-else if (dia === "Quinta-feira") {
-    console.log("Conteúdo de hoje -> História e Geografia. 1° História Egípcia, contendo economia,estrutura,hierarquia,deuses,cultura e tudo mais da. 2° Compreenda fatores do clima,climogramas,tipos de ventos e como eles se comportam. ")
-}
+    opcao = prompt("Escolha uma opcao")
 
-else if (dia === "Sexta-feira") {
-    console.log("Conteúdo de hoje -> Linguagems. 1° reveja falsos cognátos como ver e dizer as horas regras básicas...2° Veja verbo to be....acabou  ")
-}
+    if (opcao === "1") {
 
-else if (dia === "Sábado") {
-    console.log("Conteúdo de hoje -> Matemática e Física. 1° Estude função quadrática em geral e revise anotações sobre. 2° Leis de newton,tipos de força e revize tds ")
-}
+        let dia = prompt("Digite o dia da semana") //pergunta o dia e descreve oque sera estudado
 
-else if (dia === "Domingo") {
-    console.log("Discansse ou faça uma Revisão leve das anotações")
-}
-//caso eu digite errado//
-else {
-    console.log("Digite um dia válido")
-}
+        if (dia === "segunda") {
+        console.log("Materia: Matematica")
+        console.log("Estudar função quadratica, porcentagem, leitura e calcude gráficos e potenciação ")
+        } else if (dia === "terca") {
+        console.log("Materia: Portugues")
+        console.log("Estudar gramatica e interpretacao de texto")
+        } else if (dia === "quarta") {
+        console.log("Materia: Historia")
+        console.log("História Egípcia, Período pre-Homérico, guerra de Tróia, arte e mitologia de cada época citada")
+        } else if (dia === "quinta") {
+        console.log("Materia: html e css")
+        console.log("Reveja a funcionabilidade das tags mais complicadas, criação e manipulação de bjetos ex-> cartões que girão, estilisamentos dos sites, domínio e hospedagem")
+        } else if (dia === "sexta") {
+        console.log("Materia: Geografia")
+        console.log("dominios morfocimáticos")
+        } else if (dia === "sabado") {
+        console.log("Materia: Revisao geral")
+        console.log("Revisar todas as materias da semana")
+        } else if (dia === "domingo") {
+        console.log("Domingo e dia de descanso!")
+        } else {
+        console.log("Dia invalido ó, Tente novamente")
+        }
 
+        } else if (opcao === "2") {    //praticamente que esta em cima porém com os horários
 
+            let dia = prompt("Digite o dia para consultar o horario")
 
+            if (dia === "segunda") {
+                console.log("Horario: das 14:00 ate as 15:30 ja ta bom")
+            } else if (dia === "terca") {
+                console.log("Horario: de 14:00 ate 15:00")
+            } else if (dia === "quarta") {
+                console.log("Horario: 15:00 ate 16:00")
+            } else if (dia === "quinta") {
+                console.log("Horario: 14:00 ate 15:30")
+            } else if (dia === "sexta") {
+                console.log("Horario: 14:00 ate 15:00")
+            } else if (dia === "sabado") {
+                console.log("Horario: a partir das 09:00 ate mei dia ó")
+            } else if (dia === "domingo") {
+                console.log("O caba tem que descançar ne?")
+            } else {
+                console.log("Dia invalido! Tente novamente")
+            }
 
+        } else if (opcao === "3") {
+            console.log("Programa encerrando...")
+        } else {
+            console.log("Opcao invalida! Escolha 1, 2 ou 3")
+        }
 
+    } while (opcao !== "3") //Se o wile der falsso o prgama fecha ! troca os valores 
 
+const resumo =`
+===== Resumo do cronograma =====
 
+Segunda-feira: Matematica
+Terca-feira: Portugues
+Quarta-feira: Historia
+Quinta-feira: Desenvolvimento de sites
+Sexta-feira: Geografia
+Sabado: Revisao geral
+Domingo: Descanso
+`
+
+console.log(resumo)
+} //acabou
